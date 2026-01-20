@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_tinh_luong_form" model="ir.ui.view">
+            <field name="name">tinh_luong</field>
+            <field name="model">nhan_su.tinh_luong</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group string="Thông tin kỳ lương">
+                                <field name="nhan_vien_id"/>
+                                <field name="thang"/>
+                                <field name="nam"/>
+                            </group>
+                            <group string="Tổng lương">
+                                <field name="tong_luong" readonly="1"/>
+                                <field name="luong_co_ban" readonly="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Chấm công">
+                                <group>
+                                    <field name="so_cong" readonly="1"/>
+                                    <field name="tong_ot_gio" readonly="1"/>
+                                    <field name="tong_ot_tien" readonly="1"/>
+                                </group>
+                            </page>
+                            <page string="Phụ cấp và thưởng">
+                                <group>
+                                    <field name="luong_ngay" readonly="1"/>
+                                    <field name="phu_cap" readonly="1"/>
+                                    <field name="thuong" readonly="1"/>
+                                </group>
+                            </page>
+                            <page string="Khấu trừ">
+                                <group>
+                                    <field name="tong_phat" readonly="1"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_tinh_luong_tree" model="ir.ui.view">
+            <field name="name">tinh_luong</field>
+            <field name="model">nhan_su.tinh_luong</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="nhan_vien_id"/>
+                    <field name="thang"/>
+                    <field name="nam"/>
+                    <field name="so_cong"/>
+                    <field name="tong_ot_gio"/>
+                    <field name="tong_ot_tien"/>
+                    <field name="tong_phat"/>
+                    <field name="luong_co_ban"/>
+                    <field name="phu_cap"/>
+                    <field name="thuong"/>
+                    <field name="tong_luong"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="tinh_luong_search">
+            <field name="model">nhan_su.tinh_luong</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="nhan_vien_id"/>
+                    <field name="thang"/>
+                    <field name="nam"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_tinh_luong" model="ir.actions.act_window">
+            <field name="name">Tính lương</field>
+            <field name="res_model">nhan_su.tinh_luong</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="tinh_luong_search"/>
+        </record>
+    </data>
+</odoo>

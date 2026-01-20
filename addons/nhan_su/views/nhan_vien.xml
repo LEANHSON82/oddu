@@ -3,17 +3,38 @@
     <data>
         <record id="view_nhan_vien_form" model="ir.ui.view">
             <field name="name">nhan_vien</field>
-            <field name="model">nhan_vien</field>
+            <field name="model">nhan_su.nhan_vien</field>
             <field name="arch" type="xml">
                 <form>
                     <sheet>
-                        <div class="oe_read_only" style="font-size:25px">Nhân viên</div>
-                        <group col="4" string="Thông tin chung">
-                            <field name="ma_dinh_danh"/>
-                            <field name="ngay_sinh"/>
-                            <field name="que_quan"/>
-                            <field name="email"/>
+                        <group>
+                            <group string="Thông tin chung">
+                                <field name="ten"/>
+                                <field name="ma_dinh_danh"/>
+                            </group>
+                            <group string="Lương cơ bản">
+                                <field name="luong_co_ban"/>
+                                <field name="phu_cap"/>
+                            </group>
                         </group>
+                        <notebook>
+                            <page string="Liên hệ">
+                                <group>
+                                    <field name="email"/>
+                                    <field name="so_dien_thoai"/>
+                                    <field name="que_quan"/>
+                                    <field name="ngay_sinh"/>
+                                </group>
+                            </page>
+                            <page string="Thiết lập lương">
+                                <group>
+                                    <field name="thuong"/>
+                                    <field name="phat_tre_ve_som"/>
+                                    <field name="ot_rate_1"/>
+                                    <field name="ot_rate_2"/>
+                                </group>
+                            </page>
+                        </notebook>
                     </sheet>
                 </form>
             </field>
@@ -21,22 +42,25 @@
 
         <record id="view_nhan_vien_tree" model="ir.ui.view">
             <field name="name">nhan_vien</field>
-            <field name="model">nhan_vien</field>
+            <field name="model">nhan_su.nhan_vien</field>
             <field name="arch" type="xml">
                 <tree>
+                    <field name="ten"/>
                     <field name="ma_dinh_danh"/>
+                    <field name="email"/>
+                    <field name="so_dien_thoai"/>
                     <field name="ngay_sinh"/>
                     <field name="que_quan"/>
-                    <field name="email"/>
                 </tree>
             </field>
         </record>
 
         <record model="ir.ui.view" id="nhan_vien_search">
-            <field name="model">nhan_vien</field>
+            <field name="model">nhan_su.nhan_vien</field>
             <field name="arch" type="xml">
                 <search>
                     <field name="ma_dinh_danh"/>
+                    <field name="ten"/>
                     <field name="ngay_sinh"/>
                     <field name="que_quan"/>
                     <field name="email"/>
@@ -46,7 +70,7 @@
 
         <record id="action_nhan_vien" model="ir.actions.act_window">
             <field name="name">Nhân viên</field>
-            <field name="res_model">nhan_vien</field>
+            <field name="res_model">nhan_su.nhan_vien</field>
             <field name="view_mode">tree,form</field>
             <field name="search_view_id" ref = "nhan_vien_search"/>
         </record>

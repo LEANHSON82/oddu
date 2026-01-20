@@ -1,16 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-        <menuitem
-            id="menu_root"
-            name="QLNS"
-            sequence="0"/>
-          
+        <!-- Root Menu (The App) -->
+        <menuitem name="Quản Lý Nhân Sự"
+            id="menu_root_nhan_su"
+            sequence="10"
+            web_icon="nhan_su,static/description/icon.png"
+        />
+
         <menuitem name="Quản lý nhân viên" 
             id="menu_nhan_vien" 
-            parent="menu_root" 
+            parent="menu_root_nhan_su"
             sequence="1"
             action="action_nhan_vien"
+            groups="base.group_user"
+        />
+        <menuitem name="Chấm công"
+            id="menu_cham_cong"
+            parent="menu_root_nhan_su"
+            sequence="2"
+            action="action_cham_cong"
+            groups="base.group_user"
+        />
+        <menuitem name="Tính lương"
+            id="menu_tinh_luong"
+            parent="menu_root_nhan_su"
+            sequence="3"
+            action="action_tinh_luong"
+            groups="base.group_user"
+        />
+        <menuitem name="Báo cáo lương tháng"
+            id="menu_bao_cao_luong"
+            parent="menu_root_nhan_su"
+            sequence="4"
+            action="action_tinh_luong"
+            groups="base.group_user"
         />
     </data>
 </odoo>

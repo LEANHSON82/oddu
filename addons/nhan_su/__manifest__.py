@@ -18,6 +18,7 @@
     # for the full list
     'category': 'Uncategorized',
     'version': '0.1',
+    'license': 'LGPL-3',
 
     # any module necessary for this one to work correctly
     'depends': ['base'],
@@ -26,6 +27,8 @@
     'data': [
         'security/ir.model.access.csv',
         'views/nhan_vien.xml',
+        'views/cham_cong.xml',
+        'views/tinh_luong.xml',
         'views/menu.xml',
     ],
     # only loaded in demonstration mode
